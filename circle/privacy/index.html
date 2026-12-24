@@ -50,7 +50,7 @@ td:first-child { min-width: 11rem; }
 <li>Your first name, date of birth, gender and who you'd like to meet are kept in your account on Circle's server in Frankfurt, Germany.</li>
 <li>Your gender together with who you'd like to meet can reveal your sexual orientation. Circle uses it for one thing: deciding who fits you.</li>
 <li>Over Bluetooth your phone sends a random code that changes every 15 minutes, and nothing about you.</li>
-<li>Circle never asks for your location. Its server does see the internet address your phone connects from.</li>
+<li>Circle's server never gets your location. Your phone can use it for its own map and its list of your moments, if you allow it. The server does see the internet address your phone connects from.</li>
 <li>Settings → <strong>Delete my account</strong> deletes your account and your profile from the server, and everything Circle stored on your phone.</li>
 </ul>
 <h2>Who is responsible</h2>
@@ -66,7 +66,7 @@ td:first-child { min-width: 11rem; }
 <tr><td><strong>Your profile</strong>: first name, date of birth, gender, who you'd like to meet, and the age range</td><td data-label="Why">Deciding who fits you; telling the other person in a moment your first name, gender and age</td><td data-label="How long">Until you delete your account. An edit replaces it</td></tr>
 <tr><td><strong>Rotating codes</strong>: which random Bluetooth code is yours in which 15 minutes</td><td data-label="Why">So that only the server can tell whose code a phone heard</td><td data-label="How long">About a day</td></tr>
 <tr><td><strong>Sightings</strong>: that your phone and the phone of someone who fits you heard each other just now</td><td data-label="Why">A moment happens only when both phones heard each other</td><td data-label="How long">20 minutes at most</td></tr>
-<tr><td><strong>Moments</strong>: who had a moment with whom, when, and who echoed</td><td data-label="Why">Echo and "Say hi."; not alerting the same two again for 6 hours; a second chance to Echo for a day after a missed moment</td><td data-label="How long">About 6 hours if you both echoed in time, otherwise about a day</td></tr>
+<tr><td><strong>Moments</strong>: who had a moment with whom, when, who echoed, and who deleted it from their list</td><td data-label="Why">Echo and "Say hi."; not alerting the same two again for 6 hours; a second chance to Echo for a day after a missed moment</td><td data-label="How long">About 6 hours if you both echoed in time, otherwise about a day. At once when you have both deleted it</td></tr>
 <tr><td><strong>What you're wearing</strong>, if you say so: a color and a thing you pick from a list, such as "green jacket"</td><td data-label="Why">Helping the two of you find each other once you have both echoed</td><td data-label="How long">12 hours, or until you take it back</td></tr>
 <tr><td><strong>Your week in numbers</strong>: how many moments you had, how often you echoed, how often you both did, and how often you said that you talked. Not with whom</td><td data-label="Why">Showing you your week in Settings; telling the organizer whether Circle leads to conversations</td><td data-label="How long">12 weeks</td></tr>
 <tr><td><strong>Blocks</strong>: who you blocked, when, and their first name</td><td data-label="Why">No moment between you two again; your list of blocked people</td><td data-label="How long">Until you unblock them, or one of you deletes their account</td></tr>
@@ -87,17 +87,23 @@ td:first-child { min-width: 11rem; }
 <h2>What other people and phones can see</h2>
 <p>Any Bluetooth device near you can see that a Circle phone is there, and can read a random code that changes every 15 minutes. It says nothing about you, and only Circle's server can tell whose it is.</p>
 <p>Someone you share a moment with sees your first name, your gender and your age. If you said what you're wearing, they see that too, but only once you have both echoed. They never see your date of birth or who you'd like to meet. Someone you block isn't told.</p>
+<p>If you both echoed, your first name and age stay in the list of moments on their phone, with when it was, until they delete it, sign out or delete their account. That is so even after you delete yours: Circle can't reach into their phone.</p>
+<h2>Your past moments</h2>
+<p>Circle lists the moments in which you both echoed: the other person's first name and age, when it was, whether you said that you talked, and where it was, if you write it down yourself or let Circle note it ("Location" below). The list is only on your phone. Circle's server never gets it, it is left out of your iPhone's backups, and nobody is told that you have it or what you wrote. A moment that wasn't echoed by both of you never gets on it. You can delete each one, or all at once; signing out and <strong>Delete my account</strong> remove them all.</p>
+<p>Deleting a moment also tells Circle's server that you did, for as long as it still has it. The other person keeps theirs and isn't told. Once both of you have deleted it, the server forgets it, and your phones can alert you to each other again.</p>
 <p>If you invite someone, the code goes to them through the app you pick in the share sheet, with the link where they get Circle. Circle doesn't tell them which account is yours, or you which is theirs.</p>
 <h2>Location</h2>
-<p>Circle never asks iOS for your location. The map in Places shows places the organizer announced, never people, and not where you are; it comes from Apple (below).</p>
+<p>Circle finds people over Bluetooth, not by location. It asks for your location only when you tap <strong>Use my location</strong>, on the map or in Moments, and works the same without it. If you allow it, your phone uses it while Circle is open, for two things: to show you where you are on the map, and to note where a moment was in which you both echoed, to about 10 metres. That note is only on your phone, in the list of your past moments, and taking the place away or removing the moment deletes it. Circle's server and the other person never get your location. You can switch it off at any time in iOS Settings → Circle → Location.</p>
+<p>The map shows places the organizer announced and your own moments, never where anyone else is. It comes from Apple, and Apple also tells your phone what the spot of a moment is called (below).</p>
 <p>Like any internet service, Circle's server sees the IP address your phone connects from, which can show roughly which city or network you're in. The sign-in service stores it with your session and Supabase's logs hold it for a few days. Circle doesn't use it for anything.</p>
 <h2>Apple</h2>
 <ul>
 <li><strong>Sign in with Apple.</strong> Apple knows that you use Circle and when you sign in. Circle gets an ID for you from Apple, and no name or email address.</li>
 <li><strong>Notifications.</strong> They travel through Apple's push service. A notification says that there is a moment, an Echo or "Say hi.", never who it is with. While Circle is on, the server also wakes it silently about every 20 minutes.</li>
-<li><strong>The map in Places.</strong> When you open Places, your phone loads the map from Apple. Apple then sees your IP address and which part of the map you look at, and by its own account your iPhone model, iOS version and language. Tapping the Maps button beside a place opens Apple Maps with that place. If you never open Places, none of this happens.</li>
+<li><strong>The map.</strong> When you open the map, your phone loads it from Apple. Apple then sees your IP address and which part of the map you look at, which is the area around you if you allowed the location, and by its own account your iPhone model, iOS version and language. Tapping the Maps button beside a place opens Apple Maps with that place. If you never open the map, none of this happens.</li>
+<li><strong>The name of a place.</strong> If you allowed the location, your phone asks Apple what the spot is called when you both echoed. Apple gets the position for that, and not that it was a moment or with whom.</li>
 <li><strong>TestFlight.</strong> Apple runs the test: it knows the Apple Account you installed Circle with, shows the organizer your name and email address if you were invited by email, and passes on crash reports, how often you opened Circle, and the feedback and screenshots you choose to send.</li>
-<li><strong>Backups.</strong> The copy of your profile on your phone is left out of your iPhone's backups, and so are your sign-in and the test log. Circle's settings are part of them, in iCloud or on your computer. Builds up to 0.6.0 had your profile there too, so a backup made with one of them still holds it.</li>
+<li><strong>Backups.</strong> The copy of your profile on your phone is left out of your iPhone's backups, and so are your sign-in, your past moments and the test log. Circle's settings are part of them, in iCloud or on your computer. Builds up to 0.6.0 had your profile there too, so a backup made with one of them still holds it.</li>
 </ul>
 <p>Apple handles this under its own privacy policy, as its own responsibility: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a>.</p>
 <h2>The test log</h2>
@@ -118,16 +124,17 @@ td:first-child { min-width: 11rem; }
 <li><strong>GitHub</strong> (GitHub, Inc., USA) serves this page, and nothing else of Circle. When you open it, GitHub sees the IP address you come from and logs it for security. Circle gets nothing from that.</li>
 </ul>
 <h2>Deleting your account</h2>
-<p>Settings → <strong>Delete my account</strong> deletes your account on the server at once, and with it your sessions, profile, what you said you're wearing, rotating codes, sightings, moments, blocks, push token, counters, weekly numbers and invites, and everything Circle stored on your phone, the test log included.</p>
+<p>Settings → <strong>Delete my account</strong> deletes your account on the server at once, and with it your sessions, profile, what you said you're wearing, rotating codes, sightings, moments, blocks, push token, counters, weekly numbers and invites, and everything Circle stored on your phone, your past moments and the test log included.</p>
 <p>What deleting doesn't remove:</p>
 <ul>
 <li>a report you made or that was made about you, which stays without your account's ID until it is 180 days old;</li>
 <li>if the organizer shut you out, the fingerprint of Apple's ID for you, so that a new account doesn't undo it;</li>
 <li>lines about you in the sign-in log, in Supabase's request logs and in backups, until those are deleted;</li>
 <li>Apple's side: your phone may ask you to confirm with Apple, and Circle then ends its Sign in with Apple. If it didn't ask, or that didn't work, Circle stays listed until you delete it yourself in iOS Settings → your name → Sign in with Apple → Circle → Delete. TestFlight keeps you as a tester until you leave the test;</li>
+<li>your first name and age in the list of moments on the phone of someone you both echoed with;</li>
 <li>a test log or an email you already sent.</li>
 </ul>
-<p><strong>Sign out</strong> ends the session and stops notifications to that phone. Your account stays, and signing in again brings your profile back.</p>
+<p><strong>Sign out</strong> ends the session and stops notifications to that phone. It also removes your past moments from that phone. Your account stays, and signing in again brings your profile back, but not the moments.</p>
 <h2>Your rights</h2>
 <p>You can ask what Circle holds about you and get a copy, have it corrected or deleted, have its use restricted, object to its use, and take back a consent you gave. Most of it you can do yourself: your profile is under Settings, and <strong>Delete my account</strong> deletes it. For anything else, write to the address above. You can also complain to the data protection authority where you live.</p>
 <h2>Changes</h2>
