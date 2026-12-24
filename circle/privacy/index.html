@@ -42,7 +42,7 @@ td:first-child { min-width: 11rem; }
 <body>
 <main>
 <h1>Circle privacy policy</h1>
-<p>For the TestFlight test. Last updated: 23 December 2026</p>
+<p>For the TestFlight test. Last updated: 24 December 2026</p>
 <p>Circle notices when someone who fits you is close by and tells you both. This page says what Circle has to know about you for that, where it is kept, for how long, who can read it, and how you delete it. Circle is in testing: you got it through TestFlight, from someone you know.</p>
 <h2>In short</h2>
 <ul>
@@ -89,11 +89,13 @@ td:first-child { min-width: 11rem; }
 <p>Someone you share a moment with sees your first name, your gender and your age. If you said what you're wearing, they see that too, but only once you have both echoed. They never see your date of birth or who you'd like to meet. Someone you block isn't told.</p>
 <p>If you invite someone, the code goes to them through the app you pick in the share sheet, with the link where they get Circle. Circle doesn't tell them which account is yours, or you which is theirs.</p>
 <h2>Location</h2>
-<p>Circle never asks iOS for your location and has no map. Like any internet service, its server sees the IP address your phone connects from, which can show roughly which city or network you're in. The sign-in service stores it with your session and Supabase's logs hold it for a few days. Circle doesn't use it for anything.</p>
+<p>Circle never asks iOS for your location. The map in Places shows places the organizer announced, never people, and not where you are; it comes from Apple (below).</p>
+<p>Like any internet service, Circle's server sees the IP address your phone connects from, which can show roughly which city or network you're in. The sign-in service stores it with your session and Supabase's logs hold it for a few days. Circle doesn't use it for anything.</p>
 <h2>Apple</h2>
 <ul>
 <li><strong>Sign in with Apple.</strong> Apple knows that you use Circle and when you sign in. Circle gets an ID for you from Apple, and no name or email address.</li>
 <li><strong>Notifications.</strong> They travel through Apple's push service. A notification says that there is a moment, an Echo or "Say hi.", never who it is with. While Circle is on, the server also wakes it silently about every 20 minutes.</li>
+<li><strong>The map in Places.</strong> When you open Places, your phone loads the map from Apple. Apple then sees your IP address and which part of the map you look at, and by its own account your iPhone model, iOS version and language. Tapping the Maps button beside a place opens Apple Maps with that place. If you never open Places, none of this happens.</li>
 <li><strong>TestFlight.</strong> Apple runs the test: it knows the Apple Account you installed Circle with, shows the organizer your name and email address if you were invited by email, and passes on crash reports, how often you opened Circle, and the feedback and screenshots you choose to send.</li>
 <li><strong>Backups.</strong> The copy of your profile on your phone is left out of your iPhone's backups, and so are your sign-in and the test log. Circle's settings are part of them, in iCloud or on your computer. Builds up to 0.6.0 had your profile there too, so a backup made with one of them still holds it.</li>
 </ul>
@@ -112,7 +114,7 @@ td:first-child { min-width: 11rem; }
 <h2>Who else handles your data</h2>
 <ul>
 <li><strong>Supabase</strong> (Supabase Pte. Ltd., Singapore) runs Circle's server on Circle's behalf, in Frankfurt, Germany. The database and its backups stay in that region. Supabase's staff outside the EU may reach the data to run or repair the service; Supabase's data processing agreement covers that with the EU's standard contractual clauses.</li>
-<li><strong>Apple</strong>, for Sign in with Apple, notifications and TestFlight, as above.</li>
+<li><strong>Apple</strong>, for Sign in with Apple, notifications, the map in Places and TestFlight, as above.</li>
 <li><strong>GitHub</strong> (GitHub, Inc., USA) serves this page, and nothing else of Circle. When you open it, GitHub sees the IP address you come from and logs it for security. Circle gets nothing from that.</li>
 </ul>
 <h2>Deleting your account</h2>
