@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Datenschutzerklärung von Circle</title>
+<style>
+:root { color-scheme: dark; --ground: #000; --text: #fff; --quiet: #a3a3a3; --line: #2c2c2e; }
+* { box-sizing: border-box; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { position: relative; margin: 0; min-height: 100vh; overflow-x: hidden; color: #d6d6d6;
+  font: 400 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+::selection { background: var(--text); color: var(--ground); }
+a { color: var(--text); text-decoration-color: #6a6a6a; text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; border-radius: 2px; }
+.bar, main, .foot { max-width: 46rem; margin: 0 auto; padding: 0 1.5rem; }
+.lines { position: absolute; top: 0; right: 0; width: clamp(8rem, 22vw, 20rem); }
+.bar { position: relative; display: flex; gap: 1.125rem; padding-top: 0.375rem; font-weight: 600; }
+.bar a, .foot a { display: inline-block; padding: 0.55rem 0; text-decoration: none; color: var(--quiet); }
+.bar a:hover, .foot a:hover { color: var(--text); }
+.bar .home { color: var(--text); }
+main { position: relative; padding-top: max(7rem, 11vw); padding-bottom: 4rem; }
+h1, h2 { color: var(--text); font-stretch: 132%; font-weight: 700; letter-spacing: -0.05em; text-wrap: balance; hyphens: manual; }
+h1 { font-size: clamp(1.625rem, 6.9vw, 3.375rem); line-height: 0.95; margin: 0 0 1rem; }
+h1 + p { color: var(--quiet); margin: 0 0 2.5rem; }
+h2 { font-size: 1.625rem; line-height: 1.05; letter-spacing: -0.04em; margin: 4rem 0 1rem; scroll-margin-top: 1.5rem; }
+p, ul { margin: 1rem 0; }
+ul { padding-left: 1.15rem; }
+li { margin: 0.55rem 0; }
+li::marker { color: #6a6a6a; }
+strong { color: var(--text); font-weight: 600; }
+code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; }
+.contents { margin: 2.5rem 0 0; }
+.contents ul { list-style: none; padding: 0; margin: 0; columns: 16rem; column-gap: 2rem; }
+.contents li { margin: 0; break-inside: avoid; }
+.contents a { display: block; padding: 0.35rem 0; color: var(--quiet); text-decoration: none; }
+.contents a:hover { color: var(--text); text-decoration: underline; }
+.scroll { overflow-x: auto; margin: 1.5rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 0.9rem 1.25rem 0.9rem 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 400; color: var(--quiet); }
+td:first-child { min-width: 12rem; }
+.open { background: #ff5a1f; color: var(--ground); padding: 0 0.2em; border-radius: 3px; }
+.foot { display: flex; flex-wrap: wrap; gap: 0 2rem; padding-bottom: 3rem; }
+@media (max-width: 40rem) {
+  main { padding-top: 7.5rem; }
+  table, tbody, tr, td { display: block; }
+  tr.head { display: none; }
+  tr { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  td { border: 0; padding: 0.2rem 0; }
+  td:first-child { min-width: 0; font-size: 1.0625rem; }
+    td[data-label]::before { content: attr(data-label) ": "; color: var(--quiet); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  :root { color-scheme: light; --text: #000; --quiet: #444; --line: #bbb; }
+  html, body { background: none; }
+  body, a { color: var(--text); }
+  .lines, .bar, .foot, .contents { display: none; }
+}
+</style>
+</head>
+<body>
+<svg class="lines" viewBox="0 0 110 110" fill="none" stroke="#fff" stroke-width="12" aria-hidden="true"><circle cx="110" cy="0" r="26"/><circle cx="110" cy="0" r="50"/><circle cx="110" cy="0" r="74"/><circle cx="110" cy="0" r="98"/></svg>
+<header class="bar"><a class="home" href="../../de/">Circle</a><a lang="en" href="../">English</a></header>
+<main>
+<h1>Datenschutzerklärung von Circle</h1>
+<p>Für den TestFlight-Test und die Website von Circle. Stand: 26. Dezember 2026</p>
+<p>Circle merkt, wenn jemand in der Nähe ist, der zu dir passt, und sagt es euch beiden. Hier steht, was Circle dafür über dich wissen muss, wo das liegt, wie lange, wer es lesen kann und wie du es löschst. Circle wird noch getestet: Du hast es über TestFlight bekommen, von jemandem, den du kennst.</p>
+<nav class="contents" aria-label="Auf dieser Seite"><ul>
+<li><a href="#kurz-gesagt">Kurz gesagt</a></li>
+<li><a href="#wer-verantwortlich-ist">Wer verantwortlich ist</a></li>
+<li><a href="#was-circle-auf-seinem-server-hat">Was Circle auf seinem Server hat</a></li>
+<li><a href="#wen-du-treffen-möchtest-und-deine-einwilligung">Wen du treffen möchtest, und deine Einwilligung</a></li>
+<li><a href="#was-andere-leute-und-handys-sehen-können">Was andere Leute und Handys sehen können</a></li>
+<li><a href="#deine-vergangenen-momente">Deine vergangenen Momente</a></li>
+<li><a href="#standort">Standort</a></li>
+<li><a href="#apple">Apple</a></li>
+<li><a href="#das-testprotokoll">Das Testprotokoll</a></li>
+<li><a href="#diese-website">Diese Website</a></li>
+<li><a href="#warum-circle-das-darf">Warum Circle das darf</a></li>
+<li><a href="#wer-sonst-mit-deinen-daten-zu-tun-hat">Wer sonst mit deinen Daten zu tun hat</a></li>
+<li><a href="#dein-konto-löschen">Dein Konto löschen</a></li>
+<li><a href="#deine-rechte">Deine Rechte</a></li>
+<li><a href="#änderungen">Änderungen</a></li>
+</ul></nav>
+<h2 id="kurz-gesagt">Kurz gesagt</h2>
+<ul>
+<li>Du meldest dich mit Apple an. Circle fragt Apple weder nach deinem Namen noch nach deiner E-Mail-Adresse.</li>
+<li>Dein Vorname, dein Geburtsdatum, dein Geschlecht, wen du treffen möchtest und, wenn du sie angibst, deine Größe liegen in deinem Konto auf dem Server von Circle in Frankfurt.</li>
+<li>Dein Geschlecht zusammen mit der Angabe, wen du treffen möchtest, kann deine sexuelle Orientierung verraten. Circle nutzt das für eine einzige Sache: um zu entscheiden, wer zu dir passt.</li>
+<li>Über Bluetooth sendet dein Handy einen zufälligen Code, der alle 15 Minuten wechselt, und nichts über dich.</li>
+<li>Der Server von Circle bekommt nie den Standort deines Handys. Dein Handy kann ihn für seine eigene Karte und die Liste deiner Momente nutzen, wenn du es erlaubst. Der Server sieht aber die Internetadresse, von der dein Handy kommt.</li>
+<li>Tippst du bei einem angekündigten Abend auf „Ich bin hier“, merkt sich der Server die Gegend, höchstens zweieinhalb Wochen lang. Niemand sieht je, dass du dort warst.</li>
+<li>Du → Einstellungen → <strong>Mein Konto löschen</strong> löscht dein Konto und dein Profil auf dem Server und alles, was Circle auf deinem Handy gespeichert hat.</li>
+<li>Die Website von Circle setzt keine Cookies und zählt niemanden. GitHub, wo sie liegt, sieht die Internetadresse, von der du kommst.</li>
+</ul>
+<h2 id="wer-verantwortlich-ist">Wer verantwortlich ist</h2>
+<p>Josef Viehhauser, Blumenstraße 15, 80331 München. E-Mail: <a href="mailto:josef@viehhauser.me">josef@viehhauser.me</a>. Circle ist sein privates Projekt und keine Firma.</p>
+<p>Schreib an diese Adresse, wenn du etwas über deine Daten wissen oder eines der Rechte nutzen möchtest, die unten stehen. Deine E-Mail landet wie jede andere in seinem Postfach; eine Frist, nach der sie gelöscht wird, gibt es noch nicht.</p>
+<h2 id="was-circle-auf-seinem-server-hat">Was Circle auf seinem Server hat</h2>
+<p>Der Server von Circle ist eine Datenbank, die Supabase in Frankfurt betreibt. Das ist alles, was dort über dich liegt, und wie lange:</p>
+<div class="scroll"><table>
+<tr class="head"><th>Was</th><th>Wofür</th><th>Wie lange</th></tr>
+<tr><td><strong>Dein Konto</strong>: eine zufällige Konto-ID und die ID, die Apple Circle für dich gibt. Kein Name, keine E-Mail-Adresse</td><td data-label="Wofür">Damit du beim nächsten Mal dieselbe Person bist, ohne Passwort</td><td data-label="Wie lange">Bis du dein Konto löschst</td></tr>
+<tr><td><strong>Deine Sitzungen</strong>: wann du dich angemeldet hast, von welcher Internetadresse (IP-Adresse), und die Netzwerkversionen der App und von iOS</td><td data-label="Wofür">Damit dein Handy angemeldet bleibt</td><td data-label="Wie lange">Bis du dich abmeldest oder dein Konto löschst</td></tr>
+<tr><td><strong>Ein Anmeldeprotokoll</strong>: eine Zeile mit deiner Konto-ID bei jeder Registrierung und jeder Anmeldung</td><td data-label="Wofür">Der Anmeldedienst schreibt es. Circle nutzt es nicht</td><td data-label="Wie lange">Noch nicht begrenzt. Es kann länger bestehen als dein Konto</td></tr>
+<tr><td><strong>Dein Profil</strong>: Vorname, Geburtsdatum, Geschlecht, wen du treffen möchtest, und die Altersspanne. Wenn du es angibst: deine Größe, und ob die andere Person größer oder kleiner sein soll als du</td><td data-label="Wofür">Entscheiden, wer zu dir passt; der anderen Person in einem Moment deinen Vornamen, dein Geschlecht und dein Alter sagen</td><td data-label="Wie lange">Bis du dein Konto löschst. Eine Änderung ersetzt es</td></tr>
+<tr><td><strong>Wechselnde Codes</strong>: welcher zufällige Bluetooth-Code in welchen 15 Minuten deiner ist</td><td data-label="Wofür">Damit nur der Server weiß, wessen Code ein Handy gehört hat</td><td data-label="Wie lange">Etwa einen Tag</td></tr>
+<tr><td><strong>Sichtungen</strong>: dass dein Handy und das Handy von jemandem, der zu dir passt, sich gerade gehört haben</td><td data-label="Wofür">Einen Moment gibt es nur, wenn beide Handys sich gehört haben</td><td data-label="Wie lange">Höchstens 20 Minuten</td></tr>
+<tr><td><strong>Momente</strong>: wer mit wem einen Moment hatte, wann, wer ein Echo gesendet hat, und wer ihn aus seiner Liste gelöscht hat</td><td data-label="Wofür">Echo und „Sag hallo.“; dieselben zwei 6 Stunden lang nicht noch einmal benachrichtigen; einen Tag lang die zweite Chance auf ein Echo nach einem verpassten Moment</td><td data-label="Wie lange">Etwa 6 Stunden, wenn ihr beide rechtzeitig ein Echo gesendet habt, sonst etwa einen Tag. Sofort, wenn ihr ihn beide gelöscht habt</td></tr>
+<tr><td><strong>Was du trägst</strong>, wenn du es sagst: eine Farbe und ein Ding aus einer Liste, etwa „Jacke in Grün“</td><td data-label="Wofür">Euch helfen, einander zu finden, sobald ihr beide ein Echo gesendet habt</td><td data-label="Wie lange">12 Stunden, oder bis du es zurücknimmst</td></tr>
+<tr><td><strong>Deine Woche in Zahlen</strong>: wie viele Momente du hattest, wie oft du ein Echo gesendet hast, wie oft ihr es beide habt, und wie oft du gesagt hast, dass ihr geredet habt. Nicht, mit wem</td><td data-label="Wofür">Dir deine Woche in der App zeigen; dem Organisator sagen, ob Circle zu Gesprächen führt</td><td data-label="Wie lange">12 Wochen</td></tr>
+<tr><td><strong>Wo du zählst</strong>, wenn du unter der Karte auf „Ich bin hier“ tippst: die Gegend, eine Fläche von etwa 750 mal 610 Metern, und welche zwei Wochen. Nicht der Ort, der Tag oder die Uhrzeit</td><td data-label="Wofür">Das Leuchten auf der Karte: wo in letzter Zeit Leute mit Circle waren</td><td data-label="Wie lange">Höchstens 17 Tage, oder bis du es zurücknimmst</td></tr>
+<tr><td><strong>Blockierungen</strong>: wen du blockiert hast, wann, und den Vornamen</td><td data-label="Wofür">Kein Moment mehr zwischen euch beiden; deine Liste blockierter Personen</td><td data-label="Wie lange">Bis du sie aufhebst oder eine von euch beiden Personen ihr Konto löscht</td></tr>
+<tr><td><strong>Meldungen</strong>: wen du gemeldet hast, den Grund, den du gewählt hast, und wann</td><td data-label="Wofür">Einer Meldung nachgehen</td><td data-label="Wie lange">180 Tage. Löschst du oder löscht die andere Person das Konto, bleibt die Meldung bis dahin ohne die ID dieses Kontos</td></tr>
+<tr><td><strong>Ausgeschlossen sein</strong>: Schließt der Organisator dich nach einer Meldung aus, ein Fingerabdruck (Hash) der ID, die Apple für dich hat, und seit wann</td><td data-label="Wofür">Wer andere in Gefahr gebracht hat, soll nicht mit einem neuen Konto zurückkommen</td><td data-label="Wie lange">Bis der Organisator dich wieder hineinlässt, auch wenn du dein Konto löschst</td></tr>
+<tr><td><strong>Push-Token</strong>: die Adresse, die Apple deinem Handy für Mitteilungen von Circle gibt</td><td data-label="Wofür">Dir eine Mitteilung schicken</td><td data-label="Wie lange">Bis du dich abmeldest oder dein Konto löschst</td></tr>
+<tr><td><strong>Wartende und gesendete Mitteilungen</strong>: welche Art an dich ging, und wann</td><td data-label="Wofür">Jede nur einmal schicken</td><td data-label="Wie lange">Etwa einen Tag</td></tr>
+<tr><td><strong>Dass Circle an ist</strong>: ein Token für die Anzeige auf dem Sperrbildschirm, und wann er abläuft</td><td data-label="Wofür">„Circle läuft.“ auf deinem Sperrbildschirm halten</td><td data-label="Wie lange">Solange Circle an ist; höchstens 9 Stunden, nachdem dein Handy sich zuletzt gemeldet hat</td></tr>
+<tr><td><strong>Zähler</strong>: wie oft dein Konto den Server in einer Minute, einer Stunde oder an einem Tag gefragt hat, zum Beispiel wie viele Sichtungen dein Handy gemeldet hat</td><td data-label="Wofür">Fluten von Anfragen aufhalten, und mehr als zwei Änderungen von Geschlecht, Geburtsdatum oder Größe in 30 Tagen</td><td data-label="Wie lange">Bis diese Minute, diese Stunde oder dieser Tag vorbei ist, und ein paar Minuten länger. Nur die Zahl der Änderungen von Geschlecht, Geburtsdatum oder Größe bleibt 30 Tage</td></tr>
+<tr><td><strong>Einladungen</strong>: ob du dabei bist und durch welche Art von Einladung, welche Einladungen du vergeben hast, und welches Konto sie genutzt hat</td><td data-label="Wofür">Hineinlassen, wer eingeladen wurde, und Missbrauch bis zu der Person verfolgen, die eingeladen hat</td><td data-label="Wie lange">Bis du dein Konto löschst; eine ungenutzte Einladung 30 Tage</td></tr>
+</table></div>
+<p>Supabase führt außerdem außerhalb der Datenbank Protokolle der Anfragen (welche Funktion wann von welchem Konto und von welcher IP-Adresse aufgerufen wurde), für ein paar Tage, und macht Sicherungen der Datenbank. Was du gelöscht hast, bleibt in einer Sicherung, bis die Sicherung selbst gelöscht wird.</p>
+<p>Josef Viehhauser kann als Betreiber alles davon lesen. Sonst niemand, außer den Leuten von Supabase, wo der Betrieb es erfordert. Andere, die Circle nutzen, können dein Profil nicht sehen: Das Einzige, was sonst jemand je von dir sieht, ist das, was ein Moment zeigt (siehe unten).</p>
+<h2 id="wen-du-treffen-möchtest-und-deine-einwilligung">Wen du treffen möchtest, und deine Einwilligung</h2>
+<p>Dein Geschlecht zusammen mit der Angabe, wen du treffen möchtest, kann deine sexuelle Orientierung verraten. Das Gesetz schützt diese Information besonders. Circle speichert sie auf seinem Server, weil es ohne sie nicht wissen kann, wer zu wem passt, und nutzt sie für nichts anderes. Wen du treffen möchtest, wird nie über Bluetooth gesendet und nie jemandem gezeigt. Einen Moment gibt es nur zwischen zwei Personen, die zueinander passen. Ein Moment sagt der anderen Person also, dass du jemanden mit ihrem Geschlecht, ihrem Alter und ihrer Größe treffen möchtest.</p>
+<p>Deine Einwilligung gibst du in der App: Die Seite „Wen du treffen möchtest“ sagt das unter der Frage, und wenn du dort auf <strong>Weiter</strong> tippst, stimmst du zu, dass Circle deine Antwort für diesen Zweck speichert. Die Seite „Du“ sagt dasselbe unter deiner Antwort. Änderst du sie dort, gilt die neue Antwort sofort, ohne weiteren Knopf und für denselben Zweck.</p>
+<p>Du kannst deine Einwilligung jederzeit zurücknehmen, indem du dein Konto löschst. Ohne die Antwort kann Circle nicht funktionieren, deshalb lässt sie sich nicht entfernen, solange das Konto besteht.</p>
+<h2 id="was-andere-leute-und-handys-sehen-können">Was andere Leute und Handys sehen können</h2>
+<p>Jedes Bluetooth-Gerät in deiner Nähe kann sehen, dass da ein Handy mit Circle ist, und einen zufälligen Code lesen, der alle 15 Minuten wechselt. Er sagt nichts über dich, und nur der Server von Circle weiß, wessen Code es ist.</p>
+<p>Wer einen Moment mit dir teilt, sieht deinen Vornamen, dein Geschlecht und dein Alter. Hast du gesagt, was du trägst, sieht die Person auch das, aber erst, wenn ihr beide ein Echo gesendet habt. Dein Geburtsdatum, deine Größe und wen du treffen möchtest, sieht sie nie. Wen du blockierst, erfährt es nicht.</p>
+<p>Habt ihr beide ein Echo gesendet, bleiben dein Vorname und dein Alter in der Liste der Momente auf dem Handy der anderen Person, mit dem Zeitpunkt, bis sie den Moment löscht, sich abmeldet oder ihr Konto löscht. Das gilt auch, nachdem du deines gelöscht hast: An das Handy der anderen Person kommt Circle nicht heran.</p>
+<h2 id="deine-vergangenen-momente">Deine vergangenen Momente</h2>
+<p>Circle listet die Momente auf, in denen ihr beide ein Echo gesendet habt: Vorname und Alter der anderen Person, wann es war, ob du gesagt hast, dass ihr geredet habt, und wo es war, wenn du es selbst aufschreibst oder es Circle merken lässt (siehe „Standort“ unten). Die Liste gibt es nur auf deinem Handy. Der Server von Circle bekommt sie nie, sie fehlt in den Backups deines iPhones, und niemand erfährt, dass du sie hast oder was du geschrieben hast. Ein Moment ohne Echo von euch beiden kommt nie darauf. Du kannst jeden einzeln löschen oder alle auf einmal; Abmelden und <strong>Mein Konto löschen</strong> entfernen sie alle.</p>
+<p>Löschst du einen Moment, erfährt das auch der Server von Circle, solange er den Moment noch hat. Die andere Person behält ihren und erfährt nichts davon. Habt ihr ihn beide gelöscht, vergisst ihn der Server, und eure Handys können euch wieder aufeinander aufmerksam machen.</p>
+<p>Lädst du jemanden ein, geht der Code über die App an die Person, die du beim Teilen auswählst, zusammen mit dem Link, unter dem sie Circle bekommt. Circle sagt ihr nicht, welches Konto deines ist, und dir nicht, welches ihres ist.</p>
+<h2 id="standort">Standort</h2>
+<p>Circle findet Leute über Bluetooth, nicht über den Standort. Es fragt erst nach deinem Standort, wenn du unter der Karte auf <strong>Standort verwenden</strong> tippst, und funktioniert ohne ihn genauso. Erlaubst du ihn, nutzt dein Handy ihn, während Circle offen ist, für zwei Dinge: um dir auf der Karte zu zeigen, wo du bist, und um sich zu merken, wo ein Moment war, in dem ihr beide ein Echo gesendet habt, auf etwa 10 Meter genau. Diese Notiz gibt es nur auf deinem Handy, in der Liste deiner vergangenen Momente. Entfernst du den Ort oder den Moment, ist sie gelöscht. Der Server von Circle und die andere Person bekommen den Standort deines Handys nie. Du kannst ihn jederzeit in den iOS-Einstellungen → Circle → Standort ausschalten.</p>
+<p>Die Karte zeigt Orte, die der Organisator angekündigt hat, und deine eigenen Momente, nie, wo jemand anderes ist. Sie kommt von Apple, und Apple sagt deinem Handy auch, wie die Stelle eines Moments heißt (siehe unten).</p>
+<p><strong>Erinnerungen und Vorschläge.</strong> Tippst du bei einem angekündigten Abend auf <strong>Erinnere mich</strong>, liegt die Erinnerung nur auf deinem Handy, bis der Abend beginnt, du sie zurücknimmst oder dich abmeldest. Niemand erfährt davon. <strong>Ort vorschlagen</strong> öffnet eine E-Mail an die Adresse oben, in deiner eigenen Mail-App. Sie geht nur hinaus, wenn du sie sendest, und kommt an wie jede andere.</p>
+<p><strong>Das Leuchten.</strong> Die Karte zeigt auch, wo in letzter Zeit Leute mit Circle waren, als Leuchten über ganzen Gegenden. Es entsteht nur aus Leuten, die an einem angekündigten Ort auf „Ich bin hier“ getippt und zugestimmt haben, mitgezählt zu werden. Circle merkt sich dann deine Gegend und die zwei Wochen, für höchstens zwei Gegenden. Drei Tage nach dem Ende der zwei Wochen kommen Gegenden mit genug Leuten auf die Karte, nie eine mit weniger als zehn, und deine Notiz wird mit allen anderen gelöscht. Die Karte sagt weder, wer, noch, wie viele, und alle sehen dieselbe. Bis dahin kannst du es unter der Karte zurücknehmen. Danach sagt nichts mehr, dass du dabei warst, deshalb lässt es sich auch nicht mehr herausnehmen. Die Protokolle von Supabase zeigen ein paar Tage lang, dass dein Konto darauf getippt hat und wann, aber nicht, wo.</p>
+<p>Wie jeder Dienst im Internet sieht der Server von Circle die IP-Adresse, von der dein Handy kommt. Sie kann grob zeigen, in welcher Stadt oder welchem Netz du bist. Der Anmeldedienst speichert sie mit deiner Sitzung, und die Protokolle von Supabase haben sie ein paar Tage. Circle nutzt sie für nichts.</p>
+<h2 id="apple">Apple</h2>
+<ul>
+<li><strong>Mit Apple anmelden.</strong> Apple weiß, dass du Circle nutzt und wann du dich anmeldest. Circle bekommt von Apple eine ID für dich und weder Namen noch E-Mail-Adresse.</li>
+<li><strong>Mitteilungen.</strong> Sie laufen über den Push-Dienst von Apple. Eine Mitteilung sagt, dass es einen Moment, ein Echo oder „Sag hallo.“ gibt oder dass jemand nach einem verpassten Moment ein Echo gesendet hat, nie, mit wem. Solange Circle an ist, weckt der Server es außerdem etwa alle 20 Minuten lautlos und sagt dir, wenn Circle wieder auf deinem Sperrbildschirm ist: etwa alle 8 Stunden, nach einem Update von Circle, oder wenn ein früherer Versuch nicht angekommen ist.</li>
+<li><strong>Die Karte.</strong> Die Karte ist die Seite rechts neben dem Ring. Gehst du dorthin, mit einem Wisch oder einem Tipp auf ihren Namen, lädt dein Handy sie von Apple, sobald die Seite angekommen ist. Ein Wisch, der umkehrt, lädt nichts. Apple sieht dann deine IP-Adresse und welchen Teil der Karte du ansiehst, also die Gegend um dich herum, wenn du den Standort erlaubt hast, und nach eigenen Angaben dein iPhone-Modell, die iOS-Version und die Sprache. Ein Tipp auf die Adresse eines Ortes öffnet Apple Karten mit diesem Ort. Gehst du nie zur Karte, passiert nichts davon.</li>
+<li><strong>Der Name eines Ortes.</strong> Hast du den Standort erlaubt, fragt dein Handy Apple, wie die Stelle heißt, wenn ihr beide ein Echo gesendet habt. Apple bekommt dafür die Position, und nicht, dass es ein Moment war oder mit wem.</li>
+<li><strong>TestFlight.</strong> Apple betreibt den Test: Es kennt den Apple Account, mit dem du Circle installiert hast, zeigt dem Organisator deinen Namen und deine E-Mail-Adresse, wenn du per E-Mail eingeladen wurdest, und gibt Absturzberichte weiter, wie oft du Circle geöffnet hast, und das Feedback und die Bildschirmfotos, die du selbst sendest.</li>
+<li><strong>Backups.</strong> Die Kopie deines Profils auf deinem Handy fehlt in den Backups deines iPhones, ebenso deine Anmeldung, deine vergangenen Momente und das Testprotokoll. Die Einstellungen von Circle sind darin, in iCloud oder auf deinem Computer. Bis Version 0.6.0 lag auch dein Profil dort, ein Backup von damals enthält es also noch.</li>
+</ul>
+<p>Apple verarbeitet das nach seiner eigenen Datenschutzerklärung und in eigener Verantwortung: <a href="https://www.apple.com/de/legal/privacy/">https://www.apple.com/de/legal/privacy/</a>.</p>
+<h2 id="das-testprotokoll">Das Testprotokoll</h2>
+<p>Sagst du Ja, wenn Circle fragt, führt es auf deinem Handy ein Testprotokoll, um herauszufinden, wie gut Handys einander bemerken. Vorher und nach einem Nein schreibt es nichts. Das Protokoll hält fest, welche Handys mit Circle dein Handy gehört hat (ein kurzes Stück ihres zufälligen Codes und die Signalstärke), jeden Moment, den du hattest, mit Vorname, Geschlecht und Alter der anderen Person, deine Echos, den Akkustand, dein iPhone-Modell und die iOS-Version, und Absturzberichte von iOS. Es hält auch fest, wann Circle offen und wann dein Handy gesperrt war, dass du einen Moment blockiert, gemeldet oder gelöscht hast (nicht, wen), wie lange ihr einander gesucht habt, auf welche Mitteilungen von Circle du getippt hast, und einen kurzen Code für die Anzeige auf dem Sperrbildschirm, mit dem der Organisator das Protokoll deinem Konto auf dem Server zuordnen kann. Solange der Schalter für den Haustest in den Testwerkzeugen an ist, steht dein Vorname auf dem Protokoll. Versionen bis 0.7.1 führen das Protokoll, ohne zu fragen, und beim Abmelden bleibt es auf dem Handy: Aktualisiere Circle, dann hast du die Wahl.</p>
+<p>Das Protokoll bleibt auf deinem Handy, fehlt in Backups und behält nur die letzten 10 MB. Es verlässt dein Handy nur, wenn du auf <strong>Share test log</strong> tippst und es an den Organisator sendest. Er löscht jedes Protokoll, das er bekommen hat, sobald der Test ausgewertet ist. Du kannst jederzeit aufhören: Schaltest du Du → Einstellungen → Datenschutz → <strong>Testprotokoll</strong> aus, ist das Protokoll gelöscht, ebenso beim Abmelden und mit <strong>Mein Konto löschen</strong>.</p>
+<h2 id="diese-website">Diese Website</h2>
+<p>Die Seiten von Circle im Web sind die Startseite, diese Erklärung und das Impressum. Es sind einfache Dateien: Sie setzen keine Cookies, speichern nichts in deinem Browser, zählen keine Besuche und laden nichts von anderen. Es gibt kein Formular. Die Startseite öffnet sich auf Deutsch, wenn das die Sprache deines Browsers ist. Das entscheidet dein Browser für sich, und niemand erfährt davon.</p>
+<p><strong>Die Warteliste.</strong> <strong>Auf die Warteliste</strong> auf der Startseite öffnet eine E-Mail an die Adresse oben, in deiner eigenen Mail-App. Auf der Liste stehst du nur, wenn du sie sendest. Deine Adresse und was du geschrieben hast, dienen dazu, dich einzuladen und dir zu antworten, und zu nichts anderem. Schreib noch einmal, und du stehst nicht mehr auf der Liste. Eine Frist, nach der diese E-Mails gelöscht werden, gibt es noch nicht.</p>
+<p>Die Seiten liegen bei GitHub (GitHub, Inc., USA). Um dir eine zu schicken, sieht GitHub deine IP-Adresse, welche Seite du wann öffnest und was dein Browser über sich sagt, etwa seinen Namen und seine Version. GitHub gibt an, dass es die IP-Adressen von Besuchern zur Sicherheit protokolliert, und sagt nicht, wie lange. Circle bekommt nichts davon und kann also nicht sagen, wer hier war. GitHub verarbeitet das nach seiner eigenen Datenschutzerklärung: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a>.</p>
+<h2 id="warum-circle-das-darf">Warum Circle das darf</h2>
+<ul>
+<li><strong>Um Circle für dich zu betreiben</strong>, worum du mit deiner Teilnahme am Test gebeten hast: dein Konto, Sitzungen, Profil, was du trägst, wenn du es sagst, wechselnde Codes, Sichtungen, Momente, Mitteilungen, Einladungen.</li>
+<li><strong>Mit deiner Einwilligung</strong>: wen du treffen möchtest, soweit es deine sexuelle Orientierung verrät; das Testprotokoll, auf deinem Handy und wenn du es sendest; und dass du für das Leuchten auf der Karte mitzählst.</li>
+<li><strong>Damit Circle sicher bleibt und funktioniert</strong>, woran Circle ein berechtigtes Interesse hat: Blockierungen, Meldungen, wer ausgeschlossen wurde, Zähler, deine Woche in Zahlen, das Anmeldeprotokoll, Protokolle der Anfragen und Sicherungen.</li>
+<li><strong>Um dich auf die Warteliste zu setzen</strong>, worum du mit deiner E-Mail gebeten hast: deine Adresse und was du geschrieben hast.</li>
+<li><strong>Um dir diese Website zu zeigen</strong>, woran Circle ebenfalls ein berechtigtes Interesse hat: deine IP-Adresse bei GitHub, ohne die dich keine Seite erreichen könnte.</li>
+</ul>
+<p>Circle ist für Erwachsene: Die App und der Server lehnen ein Geburtsdatum unter 18 Jahren ab. Wer zu wem passt, entscheidet eine feste Regel (Geschlecht, Alter und Größe jeder Person gegen die Wünsche der anderen), kein Mensch, und Circle lernt dafür auch nicht aus dem, was du tust.</p>
+<p>In der App von Circle gibt es keine Werbung, kein Tracking und keinen Analysedienst. Circle verkauft deine Daten an niemanden und gibt sie niemandem weiter, außer wie es hier steht. Was es zählt, ist deine Woche in Zahlen, siehe oben.</p>
+<h2 id="wer-sonst-mit-deinen-daten-zu-tun-hat">Wer sonst mit deinen Daten zu tun hat</h2>
+<ul>
+<li><strong>Supabase</strong> (Supabase Pte. Ltd., Singapur) betreibt den Server von Circle im Auftrag von Circle, in Frankfurt. Die Datenbank und ihre Sicherungen bleiben in dieser Region. Leute von Supabase außerhalb der EU können an die Daten kommen, um den Dienst zu betreiben oder zu reparieren; der Vertrag von Supabase zur Auftragsverarbeitung deckt das mit den Standardvertragsklauseln der EU ab.</li>
+<li><strong>Apple</strong>, für Mit Apple anmelden, Mitteilungen, die Karte und TestFlight, wie oben.</li>
+<li><strong>GitHub</strong> (GitHub, Inc., USA) liefert diese Website aus, wie oben, und sonst nichts von Circle. Aus der App bekommt es nie etwas.</li>
+</ul>
+<h2 id="dein-konto-löschen">Dein Konto löschen</h2>
+<p>Du → Einstellungen → <strong>Mein Konto löschen</strong> löscht dein Konto auf dem Server sofort, und mit ihm deine Sitzungen, dein Profil, was du über deine Kleidung gesagt hast, wechselnde Codes, Sichtungen, Momente, Blockierungen, Push-Token, Zähler, Wochenzahlen, Einladungen und wo du zählst, und alles, was Circle auf deinem Handy gespeichert hat, auch deine vergangenen Momente und das Testprotokoll.</p>
+<p>Was dabei nicht verschwindet:</p>
+<ul>
+<li>eine Meldung von dir oder über dich. Sie bleibt ohne die ID deines Kontos, bis sie 180 Tage alt ist;</li>
+<li>wenn der Organisator dich ausgeschlossen hat, der Fingerabdruck der ID, die Apple für dich hat, damit ein neues Konto das nicht aufhebt;</li>
+<li>ein Leuchten auf der Karte, das schon veröffentlicht ist. Darin steht nichts über dich, nur, dass zehn Leute oder mehr in einer Gegend waren;</li>
+<li>Zeilen über dich im Anmeldeprotokoll, in den Protokollen der Anfragen bei Supabase und in Sicherungen, bis die gelöscht werden;</li>
+<li>die Seite von Apple: Dein Handy bittet dich vielleicht um eine Bestätigung bei Apple, und Circle beendet dann seine Anmeldung mit Apple. Hat es nicht gefragt oder hat das nicht geklappt, bleibt Circle dort stehen, bis du es selbst löschst: iOS-Einstellungen → dein Name → Mit Apple anmelden → Circle → Löschen. TestFlight führt dich weiter als Testperson, bis du den Test verlässt;</li>
+<li>dein Vorname und dein Alter in der Liste der Momente auf dem Handy von jemandem, mit dem ihr beide ein Echo gesendet habt;</li>
+<li>ein Testprotokoll oder eine E-Mail, die du schon gesendet hast.</li>
+</ul>
+<p><strong>Abmelden</strong> beendet die Sitzung und die Mitteilungen an dieses Handy. Ohne Verbindung erfährt der Server davon spät oder gar nicht: Dann verschwindet seine Notiz, dass Circle an ist, nach höchstens 9 Stunden, und dein Handy hat die Anweisung, Mitteilungen von Circle zu ignorieren. Abmelden entfernt auch deine vergangenen Momente von diesem Handy. Dein Konto bleibt, und wenn du dich wieder anmeldest, ist dein Profil zurück, die Momente nicht.</p>
+<h2 id="deine-rechte">Deine Rechte</h2>
+<p>Du kannst fragen, was Circle über dich hat, und eine Kopie bekommen, es berichtigen oder löschen lassen, die Nutzung einschränken lassen, der Nutzung widersprechen und eine Einwilligung zurücknehmen. Das meiste kannst du selbst tun: Dein Profil steht auf der Seite „Du“, und <strong>Mein Konto löschen</strong> löscht es. Für alles andere schreib an die Adresse oben. Du kannst dich auch bei der Datenschutzbehörde beschweren, wo du wohnst.</p>
+<h2 id="änderungen">Änderungen</h2>
+<p>Wenn Circle anfängt, etwas Neues zu speichern, ändert sich zuerst diese Seite.</p>
+</main>
+<footer class="foot"><a href="../../impressum/">Impressum</a></footer>
+</body>
+</html>
