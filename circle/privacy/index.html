@@ -3,48 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
 <title>Circle privacy policy</title>
 <style>
-:root { color-scheme: light dark; }
-body { margin: 0; background: #fbfaf8; color: #1c1b1a;
-  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 0.5rem; }
-h2 { font-size: 1.25rem; line-height: 1.3; margin: 2.5rem 0 0.5rem; }
-p, ul { margin: 0.75rem 0; }
-ul { padding-left: 1.25rem; }
-li { margin: 0.4rem 0; }
-a { color: inherit; }
+:root { color-scheme: dark; --ground: #000; --text: #fff; --quiet: #a3a3a3; --line: #2c2c2e; }
+* { box-sizing: border-box; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { position: relative; margin: 0; min-height: 100vh; overflow-x: hidden; color: #d6d6d6;
+  font: 400 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+::selection { background: var(--text); color: var(--ground); }
+a { color: var(--text); text-decoration-color: #6a6a6a; text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; border-radius: 2px; }
+.bar, main, .foot { max-width: 46rem; margin: 0 auto; padding: 0 1.5rem; }
+.lines { position: absolute; top: 0; right: 0; width: clamp(8rem, 22vw, 20rem); }
+.bar { position: relative; display: flex; gap: 1.125rem; padding-top: 0.375rem; font-weight: 600; }
+.bar a, .foot a { display: inline-block; padding: 0.55rem 0; text-decoration: none; color: var(--quiet); }
+.bar a:hover, .foot a:hover { color: var(--text); }
+.bar .home { color: var(--text); }
+main { position: relative; padding-top: max(7rem, 11vw); padding-bottom: 4rem; }
+h1, h2 { color: var(--text); font-stretch: 132%; font-weight: 700; letter-spacing: -0.05em; text-wrap: balance; hyphens: manual; }
+h1 { font-size: clamp(1.625rem, 6.9vw, 3.375rem); line-height: 0.95; margin: 0 0 1rem; }
+h1 + p { color: var(--quiet); margin: 0 0 2.5rem; }
+h2 { font-size: 1.625rem; line-height: 1.05; letter-spacing: -0.04em; margin: 4rem 0 1rem; scroll-margin-top: 1.5rem; }
+p, ul { margin: 1rem 0; }
+ul { padding-left: 1.15rem; }
+li { margin: 0.55rem 0; }
+li::marker { color: #6a6a6a; }
+strong { color: var(--text); font-weight: 600; }
 code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; }
-.scroll { overflow-x: auto; margin: 1rem 0; }
-table { border-collapse: collapse; width: 100%; font-size: 0.9rem; line-height: 1.45; }
-th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem 0.6rem 0;
-  border-bottom: 1px solid #d9d5cf; }
-th { font-weight: 600; }
-td:first-child { min-width: 11rem; }
-.open { background: #f1e3c8; padding: 0 0.2em; border-radius: 3px; }
-@media (max-width: 36rem) {
+.contents { margin: 2.5rem 0 0; }
+.contents ul { list-style: none; padding: 0; margin: 0; columns: 16rem; column-gap: 2rem; }
+.contents li { margin: 0; break-inside: avoid; }
+.contents a { display: block; padding: 0.35rem 0; color: var(--quiet); text-decoration: none; }
+.contents a:hover { color: var(--text); text-decoration: underline; }
+.scroll { overflow-x: auto; margin: 1.5rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 0.9rem 1.25rem 0.9rem 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 400; color: var(--quiet); }
+td:first-child { min-width: 12rem; }
+.open { background: #ff5a1f; color: var(--ground); padding: 0 0.2em; border-radius: 3px; }
+.foot { display: flex; flex-wrap: wrap; gap: 0 2rem; padding-bottom: 3rem; }
+@media (max-width: 40rem) {
+  main { padding-top: 7.5rem; }
   table, tbody, tr, td { display: block; }
   tr.head { display: none; }
-  tr { padding: 0.75rem 0; border-bottom: 1px solid #d9d5cf; }
-  td { border: 0; padding: 0.15rem 0; }
-  td:first-child { min-width: 0; font-size: 1rem; }
-  td[data-label]::before { content: attr(data-label) ": "; font-weight: 600; }
+  tr { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  td { border: 0; padding: 0.2rem 0; }
+  td:first-child { min-width: 0; font-size: 1.0625rem; }
+    td[data-label]::before { content: attr(data-label) ": "; color: var(--quiet); }
 }
-@media (prefers-color-scheme: dark) {
-  tr { border-bottom-color: #3a3733; }
-  body { background: #121110; color: #ece9e4; }
-  th, td { border-bottom-color: #3a3733; }
-  .open { background: #5a4520; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  :root { color-scheme: light; --text: #000; --quiet: #444; --line: #bbb; }
+  html, body { background: none; }
+  body, a { color: var(--text); }
+  .lines, .bar, .foot, .contents { display: none; }
 }
 </style>
 </head>
 <body>
+<svg class="lines" viewBox="0 0 110 110" fill="none" stroke="#fff" stroke-width="12" aria-hidden="true"><circle cx="110" cy="0" r="26"/><circle cx="110" cy="0" r="50"/><circle cx="110" cy="0" r="74"/><circle cx="110" cy="0" r="98"/></svg>
+<header class="bar"><a class="home" href="../#en">Circle</a><a lang="de" href="de/">Deutsch</a></header>
 <main>
 <h1>Circle privacy policy</h1>
-<p>For the TestFlight test. Last updated: 25 December 2026</p>
+<p>For the TestFlight test and Circle's website. Last updated: 26 December 2026</p>
 <p>Circle notices when someone who fits you is close by and tells you both. This page says what Circle has to know about you for that, where it is kept, for how long, who can read it, and how you delete it. Circle is in testing: you got it through TestFlight, from someone you know.</p>
-<h2>In short</h2>
+<nav class="contents" aria-label="On this page"><ul>
+<li><a href="#in-short">In short</a></li>
+<li><a href="#who-is-responsible">Who is responsible</a></li>
+<li><a href="#what-circle-keeps-on-its-server">What Circle keeps on its server</a></li>
+<li><a href="#who-you-d-like-to-meet-and-your-consent">Who you'd like to meet, and your consent</a></li>
+<li><a href="#what-other-people-and-phones-can-see">What other people and phones can see</a></li>
+<li><a href="#your-past-moments">Your past moments</a></li>
+<li><a href="#location">Location</a></li>
+<li><a href="#apple">Apple</a></li>
+<li><a href="#the-test-log">The test log</a></li>
+<li><a href="#this-website">This website</a></li>
+<li><a href="#why-circle-may-do-this">Why Circle may do this</a></li>
+<li><a href="#who-else-handles-your-data">Who else handles your data</a></li>
+<li><a href="#deleting-your-account">Deleting your account</a></li>
+<li><a href="#your-rights">Your rights</a></li>
+<li><a href="#changes">Changes</a></li>
+</ul></nav>
+<h2 id="in-short">In short</h2>
 <ul>
 <li>You sign in with Apple. Circle asks Apple for no name and no email address.</li>
 <li>Your first name, date of birth, gender, who you'd like to meet and, if you say it, your height are kept in your account on Circle's server in Frankfurt, Germany.</li>
@@ -53,11 +95,12 @@ td:first-child { min-width: 11rem; }
 <li>Circle's server never gets your phone's location. Your phone can use it for its own map and its list of your moments, if you allow it. The server does see the internet address your phone connects from.</li>
 <li>If you tap "I'm here" at an announced evening, the server notes the neighborhood, for two and a half weeks at most. Nobody ever sees that you were there.</li>
 <li>You → Settings → <strong>Delete my account</strong> deletes your account and your profile from the server, and everything Circle stored on your phone.</li>
+<li>Circle's website sets no cookies and counts nobody. GitHub, which hosts it, sees the internet address you come from.</li>
 </ul>
-<h2>Who is responsible</h2>
+<h2 id="who-is-responsible">Who is responsible</h2>
 <p>Josef Viehhauser, Blumenstraße 15, 80331 München, Germany. Email: <a href="mailto:josef@viehhauser.me">josef@viehhauser.me</a>. Circle is a private project of his, not a company's.</p>
 <p>Write to that address with any question about your data, or to use the rights listed below. Your email arrives in his mailbox like any other; no time limit is set for it yet.</p>
-<h2>What Circle keeps on its server</h2>
+<h2 id="what-circle-keeps-on-its-server">What Circle keeps on its server</h2>
 <p>Circle's server is a database run by Supabase in Frankfurt, Germany. This is everything it holds about you, and for how long:</p>
 <div class="scroll"><table>
 <tr class="head"><th>What</th><th>Why</th><th>How long</th></tr>
@@ -82,25 +125,25 @@ td:first-child { min-width: 11rem; }
 </table></div>
 <p>Supabase also keeps request logs outside the database (which function was called, when, by which account, from which IP address) for a few days, and backups of the database. Something you deleted stays in a backup until the backup itself is deleted.</p>
 <p>Josef Viehhauser can read all of it as the operator. Nobody else can, apart from Supabase's staff where running the service needs it. Other people who use Circle can't see your profile: the only thing anyone else ever sees of you is what a moment shows (below).</p>
-<h2>Who you'd like to meet, and your consent</h2>
+<h2 id="who-you-d-like-to-meet-and-your-consent">Who you'd like to meet, and your consent</h2>
 <p>Your gender together with who you'd like to meet can reveal your sexual orientation. The law protects that information specially. Circle keeps it on its server because it can't tell who fits whom without it, and uses it for nothing else. Who you'd like to meet is never sent over Bluetooth and never shown to anyone. A moment happens only between two people who fit each other, so a moment does tell the other person that you'd like to meet someone of their gender, age and height.</p>
 <p>You give your consent in the app: the screen "Who you'd like to meet" says this under the question, and by tapping <strong>Continue</strong> there you agree that Circle keeps your answer for that purpose. The screen "You" says the same under your answer. When you change it there, the new answer counts at once, without another button, and for the same purpose.</p>
 <p>You can take your consent back at any time by deleting your account. Circle can't work without the answer, so there is no way to keep the account and remove it.</p>
-<h2>What other people and phones can see</h2>
+<h2 id="what-other-people-and-phones-can-see">What other people and phones can see</h2>
 <p>Any Bluetooth device near you can see that a Circle phone is there, and can read a random code that changes every 15 minutes. It says nothing about you, and only Circle's server can tell whose it is.</p>
 <p>Someone you share a moment with sees your first name, your gender and your age. If you said what you're wearing, they see that too, but only once you have both echoed. They never see your date of birth, your height or who you'd like to meet. Someone you block isn't told.</p>
 <p>If you both echoed, your first name and age stay in the list of moments on their phone, with when it was, until they delete it, sign out or delete their account. That is so even after you delete yours: Circle can't reach into their phone.</p>
-<h2>Your past moments</h2>
+<h2 id="your-past-moments">Your past moments</h2>
 <p>Circle lists the moments in which you both echoed: the other person's first name and age, when it was, whether you said that you talked, and where it was, if you write it down yourself or let Circle note it ("Location" below). The list is only on your phone. Circle's server never gets it, it is left out of your iPhone's backups, and nobody is told that you have it or what you wrote. A moment that wasn't echoed by both of you never gets on it. You can delete each one, or all at once; signing out and <strong>Delete my account</strong> remove them all.</p>
 <p>Deleting a moment also tells Circle's server that you did, for as long as it still has it. The other person keeps theirs and isn't told. Once both of you have deleted it, the server forgets it, and your phones can alert you to each other again.</p>
 <p>If you invite someone, the code goes to them through the app you pick in the share sheet, with the link where they get Circle. Circle doesn't tell them which account is yours, or you which is theirs.</p>
-<h2>Location</h2>
+<h2 id="location">Location</h2>
 <p>Circle finds people over Bluetooth, not by location. It asks for your location only when you tap <strong>Use my location</strong>, under the map, and works the same without it. If you allow it, your phone uses it while Circle is open, for two things: to show you where you are on the map, and to note where a moment was in which you both echoed, to about 10 metres. That note is only on your phone, in the list of your past moments, and taking the place away or removing the moment deletes it. Circle's server and the other person never get your phone's location. You can switch it off at any time in iOS Settings → Circle → Location.</p>
 <p>The map shows places the organizer announced and your own moments, never where anyone else is. It comes from Apple, and Apple also tells your phone what the spot of a moment is called (below).</p>
 <p><strong>Reminders and suggestions.</strong> If you tap <strong>Remind me</strong> at an announced evening, the reminder is only on your phone, until the evening begins, you take it back or you sign out. Nobody learns of it. <strong>Suggest a place</strong> opens an email to the address above in your own mail app. It is sent only if you send it, and arrives like any other.</p>
 <p><strong>The glow.</strong> The map also shows where people who use Circle have been lately, as a glow over whole neighborhoods. It is made only from people who tapped "I'm here" at an announced place and said yes to being counted. Circle then notes your neighborhood and the two weeks, for two neighborhoods at most. Three days after the two weeks end, neighborhoods with enough people go on the map, never one with fewer than ten, and your note is deleted with all the others. The map says neither who nor how many, and everybody sees the same one. You can take it back under the map until then. After that nothing says that you were part of it, so it can't be taken out again. Supabase's logs show for a few days that your account tapped it and when, but not where.</p>
 <p>Like any internet service, Circle's server sees the IP address your phone connects from, which can show roughly which city or network you're in. The sign-in service stores it with your session and Supabase's logs hold it for a few days. Circle doesn't use it for anything.</p>
-<h2>Apple</h2>
+<h2 id="apple">Apple</h2>
 <ul>
 <li><strong>Sign in with Apple.</strong> Apple knows that you use Circle and when you sign in. Circle gets an ID for you from Apple, and no name or email address.</li>
 <li><strong>Notifications.</strong> They travel through Apple's push service. A notification says that there is a moment, an Echo or "Say hi.", or that someone echoed after a moment you missed, never who it is with. While Circle is on, the server also wakes it silently about every 20 minutes, and tells you when Circle is back on your Lock Screen: about every 8 hours, after an update of Circle, or when an earlier try didn't arrive.</li>
@@ -110,24 +153,30 @@ td:first-child { min-width: 11rem; }
 <li><strong>Backups.</strong> The copy of your profile on your phone is left out of your iPhone's backups, and so are your sign-in, your past moments and the test log. Circle's settings are part of them, in iCloud or on your computer. Builds up to 0.6.0 had your profile there too, so a backup made with one of them still holds it.</li>
 </ul>
 <p>Apple handles this under its own privacy policy, as its own responsibility: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a>.</p>
-<h2>The test log</h2>
+<h2 id="the-test-log">The test log</h2>
 <p>If you say yes when Circle asks, it keeps a test log on your phone, to find out how well phones notice each other. Before that, or after a no, it writes nothing. The log records which Circle phones your phone heard (a short piece of their random code and the signal strength), each moment you had with the other person's first name, gender and age, your Echoes, battery level, your iPhone model and iOS version, and crash reports from iOS. It also records when Circle was open and when your phone was locked, that you blocked, reported or deleted a moment (not whom), how long you looked for each other, which of Circle's notifications you tapped, and a short code for the Lock Screen display, with which the organizer can match the log to your account on the server. While the house test's switch is on in Tester tools, the log is labelled with your first name. Builds up to 0.7.1 keep the log without asking, and signing out leaves it on the phone: update Circle to get the choice.</p>
 <p>The log stays on your phone, is left out of backups, and keeps only the latest 10 MB. It leaves your phone only if you tap <strong>Share test log</strong> and send it to the organizer, who deletes every log they received once the test's review is done. You can stop at any time: switching off You → Settings → Privacy → <strong>Test log</strong> deletes the log, and so do signing out and <strong>Delete my account</strong>.</p>
-<h2>Why Circle may do this</h2>
+<h2 id="this-website">This website</h2>
+<p>Circle's pages on the web are its start page, this policy and the imprint. They are plain files: they set no cookies, keep nothing in your browser, count no visitors and load nothing from anyone else. There is no form. The start page opens in German if that is your browser's language. Your browser decides that by itself, and nobody learns of it.</p>
+<p><strong>The waitlist.</strong> <strong>Join waitlist</strong> on the start page opens an email to the address above in your own mail app. You are on the list only if you send it. Your address and what you wrote are used to invite you and to answer you, and for nothing else. Write again, and you are off the list. No time limit is set for these emails yet.</p>
+<p>GitHub (GitHub, Inc., USA) hosts the pages. To send you one it sees your IP address, which page you open and when, and what your browser says about itself, such as its name and version. GitHub says that it logs visitors' IP addresses for security, and doesn't say for how long. Circle gets none of this, so it can't tell who was here. GitHub handles it under its own privacy statement: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a>.</p>
+<h2 id="why-circle-may-do-this">Why Circle may do this</h2>
 <ul>
 <li><strong>To run Circle for you</strong>, which you asked for by joining the test: your account, sessions, profile, what you're wearing if you say so, rotating codes, sightings, moments, notifications, invites.</li>
 <li><strong>With your consent</strong>: who you'd like to meet, as far as it reveals your sexual orientation; the test log, on your phone and when you send it; and being counted for the glow on the map.</li>
 <li><strong>To keep Circle safe and working</strong>, which Circle has a legitimate interest in: blocks, reports, who was shut out, counters, your week in numbers, the sign-in log, request logs and backups.</li>
+<li><strong>To put you on the waitlist</strong>, which you asked for with your email: your address and what you wrote.</li>
+<li><strong>To show you this website</strong>, which Circle also has a legitimate interest in: your IP address at GitHub, without which no page could reach you.</li>
 </ul>
 <p>Circle is for adults: the app and the server refuse a date of birth under 18. Who fits whom is decided by a fixed rule (each person's gender, age and height against the other's wishes), not by a person and not by learning from what you do.</p>
 <p>Circle has no advertising, no tracking and no analytics service in the app, and sells or shares your data with nobody except as this page says. What it counts is your week in numbers, above.</p>
-<h2>Who else handles your data</h2>
+<h2 id="who-else-handles-your-data">Who else handles your data</h2>
 <ul>
 <li><strong>Supabase</strong> (Supabase Pte. Ltd., Singapore) runs Circle's server on Circle's behalf, in Frankfurt, Germany. The database and its backups stay in that region. Supabase's staff outside the EU may reach the data to run or repair the service; Supabase's data processing agreement covers that with the EU's standard contractual clauses.</li>
 <li><strong>Apple</strong>, for Sign in with Apple, notifications, the map and TestFlight, as above.</li>
-<li><strong>GitHub</strong> (GitHub, Inc., USA) serves this page, and nothing else of Circle. When you open it, GitHub sees the IP address you come from and logs it for security. Circle gets nothing from that.</li>
+<li><strong>GitHub</strong> (GitHub, Inc., USA) hosts this website, as above, and nothing else of Circle. It never gets anything from the app.</li>
 </ul>
-<h2>Deleting your account</h2>
+<h2 id="deleting-your-account">Deleting your account</h2>
 <p>You → Settings → <strong>Delete my account</strong> deletes your account on the server at once, and with it your sessions, profile, what you said you're wearing, rotating codes, sightings, moments, blocks, push token, counters, weekly numbers, invites and where you count, and everything Circle stored on your phone, your past moments and the test log included.</p>
 <p>What deleting doesn't remove:</p>
 <ul>
@@ -140,10 +189,11 @@ td:first-child { min-width: 11rem; }
 <li>a test log or an email you already sent.</li>
 </ul>
 <p><strong>Sign out</strong> ends the session and stops notifications to that phone. Without a connection the server learns of it late or not at all: then its record that Circle is on goes after 9 hours at most, and your phone is told to ignore Circle's notifications. It also removes your past moments from that phone. Your account stays, and signing in again brings your profile back, but not the moments.</p>
-<h2>Your rights</h2>
+<h2 id="your-rights">Your rights</h2>
 <p>You can ask what Circle holds about you and get a copy, have it corrected or deleted, have its use restricted, object to its use, and take back a consent you gave. Most of it you can do yourself: your profile is on the screen "You", and <strong>Delete my account</strong> deletes it. For anything else, write to the address above. You can also complain to the data protection authority where you live.</p>
-<h2>Changes</h2>
+<h2 id="changes">Changes</h2>
 <p>When Circle starts to keep something new, this page changes first.</p>
 </main>
+<footer class="foot"><a href="../impressum/">Imprint</a></footer>
 </body>
 </html>
