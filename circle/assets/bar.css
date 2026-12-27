@@ -1,0 +1,16 @@
+/* What leads around Circle's website, on the start page (style.css) and on the pages that are read
+   (tools/privacy_policy.py): the names of the pages at the top left and the other language at the
+   foot, small and in clear glass, as the app has the names of its screens and the buttons there. */
+.glass { position: relative; display: inline-flex; height: 2.75rem; padding: 0.25rem; border-radius: 99px; background: rgb(0 0 0 / 0.35); -webkit-backdrop-filter: blur(1px) brightness(1.1); backdrop-filter: blur(1px) brightness(1.1); font: 600 1rem/2.25rem -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+/* The light in it, and on its rim, brightest at the top and at the bottom. */
+.glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgb(255 255 255 / 0.09); pointer-events: none; }
+.glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.1) 35%, rgb(255 255 255 / 0.1) 65%, rgb(255 255 255 / 0.26)); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
+.glass a, a.glass { color: #fff; text-decoration: none; }
+.glass a { position: relative; z-index: 1; padding: 0 clamp(0.5rem, 3.6vw, 1rem); border-radius: 99px; }
+.glass a[aria-current] { background: #fff; color: #000; }
+a.glass { padding: 0.25rem 1.125rem; }
+.glass a:focus-visible, a.glass:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 99px; }
+@media (hover: hover) {
+  .glass a:not([aria-current]):hover { background: rgb(255 255 255 / 0.14); }
+  a.glass:hover::before { background: rgb(255 255 255 / 0.18); }
+}

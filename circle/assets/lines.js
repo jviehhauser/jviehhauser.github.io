@@ -10,23 +10,29 @@
   // From you to them: up and to the right, always.
   const AHEAD = { x: 0.643, y: -0.766 };
 
-  // mx, my your middle; tx, ty theirs. `joined` 0 pressed flat against each other, 1 one form.
-  const alone = (inner, pitch) => ({ mx: 0, my: 0, tx: AHEAD.x * 900, ty: AHEAD.y * 900, inner, pitch, joined: 0, corner: 30, blend: 62, gap: 5.5, push: 0, bulge: 0 });
+  // mx, my your middle; tx, ty theirs. `joined` 0 pressed against each other, 1 one form. `open` how
+  // far around the disc between them no line comes, `soft` how far the lines are from circles.
+  const alone = (inner, pitch) => ({
+    mx: 0, my: 0, tx: AHEAD.x * 900, ty: AHEAD.y * 900, inner, pitch, joined: 0, corner: 30, blend: 62, gap: 5.5, push: 0, open: 0, soft: 1,
+  });
   const duo = (reach, inner, pitch, more) => ({
     ...alone(inner, pitch), mx: -AHEAD.x * reach, my: -AHEAD.y * reach, tx: AHEAD.x * reach, ty: AHEAD.y * reach, ...more,
   });
+  // The disc between the two, which here is the way onto the waitlist: larger than the app's Echo,
+  // because it says more. style.css has it as --disc.
+  const DISC = 58;
   // The app's own forms (StageMetrics.swift), in its points, around the middle.
   const FORMS = {
     one: alone(36.5, 37),
-    pressed: duo(103, 20, 33.5),
-    tense: duo(88, 20, 33.5, { corner: 44 }),
-    joined: duo(104, 23, 34.5, { joined: 1, gap: 0 }),
+    pressed: duo(127, 20, 33.5, { soft: 0.5, open: DISC + 9 }),
+    tense: duo(88, 20, 33.5, { corner: 44, soft: 0.2 }),
+    joined: duo(104, 23, 34.5, { joined: 1, gap: 0, soft: 0 }),
   };
 
   const outer = (form) => form.inner + 4 * form.pitch;
 
   // Where a form is on the page: moved to x, y and `scale` times as large.
-  const LENGTHS = ['mx', 'my', 'tx', 'ty', 'inner', 'pitch', 'corner', 'blend', 'gap', 'push', 'bulge'];
+  const LENGTHS = ['mx', 'my', 'tx', 'ty', 'inner', 'pitch', 'corner', 'blend', 'gap', 'push', 'open'];
   function placed(form, x, y, scale) {
     const there = { ...form };
     for (const key of LENGTHS) there[key] *= scale;
@@ -34,49 +40,86 @@
     return there;
   }
 
+  // A thick part of a line, poured: from its head back against the clock, with a round nose, and a
+  // hollow where it runs out into the thin line. `head` and `length` are in turns.
+  const HOLLOW = 0.323;
+  function poured({ head, length, peak = 0.8, low = 0.06, fade = 1, fall = 1.7 }) {
+    const body = (behind) => low + (peak - low) * Math.max(1 - behind / fade, 0) ** fall;
+    return (form) => (ring, angle) => {
+      if (length <= 0) return low;
+      const { pitch, inner } = form, around = TURN * (inner + pitch * (ring + 0.5));
+      const end = (inside, thick) => {
+        const way = inside / Math.max((thick * pitch) / 2, 1);
+        if (way >= 1) return 1;
+        if (way >= 0.1) return Math.sqrt(1 - (1 - way) ** 2);
+        return way > -HOLLOW ? 0.436 * ((way + HOLLOW) / (HOLLOW + 0.1)) ** 2 : 0;
+      };
+      const thick = (ahead, after, there) => (there - low) * end(ahead * around, there) * end(after * around, there);
+      const behind = (((head - angle / TURN) % 1) + 1) % 1, near = (HOLLOW * Math.max((peak * pitch) / 2, 1)) / around;
+      const past = behind < length ? behind - length + 1 : behind - length;
+      let more = behind < length ? thick(behind, length - behind, body(behind)) : 0;
+      if (1 - behind < near) more = Math.max(more, thick(behind - 1, length, peak));
+      if (past < near) more = Math.max(more, thick(length, -past, body(length)));
+      return low + more * Math.min((length * around) / Math.max(peak * pitch, 1), 1);
+    };
+  }
+
   // One side's lines, one after the other from the innermost: each is a list of closed outlines.
-  // `share(ring, angle, x, y)` is how thick a line is there, as a part of the pitch.
-  function bands(form, theirs, share, { cuts = [], steps = 168, near = true } = {}) {
+  // `share(ring, angle)` is how thick a line is there, as a part of the pitch; around `ends`, in
+  // turns, it is drawn finer. `flow` is where soft lines are on their slow way around their shape.
+  function bands(form, theirs, share, { ends = [], steps = 168, near = true, flow = { x: 0, y: 0 } } = {}) {
     if (theirs && !near) return [];
     const [ox, oy, px, py] = theirs ? [form.tx, form.ty, form.mx, form.my] : [form.mx, form.my, form.tx, form.ty];
     const apart = near ? Math.max(Math.hypot(px - ox, py - oy), 0.001) : 0;
     const ax = near ? (px - ox) / apart : 0, ay = near ? (py - oy) / apart : 0;
     const sign = theirs ? -1 : 1, lap = form.gap < 0.3 ? 0.35 : 0;
-    const out = outer(form), wide = Math.max(out * 0.39, 1), { corner, blend, joined, push, bulge, gap, inner, pitch } = form;
+    const out = outer(form), { corner, blend, joined, push, gap, inner, pitch, open } = form;
+    const room = apart / 2 + sign * push;
 
-    const room = (across, at) => {
-      const aside = across * at;
-      return apart / 2 + sign * (push + (bulge ? bulge * Math.exp((-aside * aside) / (2 * wide * wide)) : 0));
+    // What makes lines look poured: they give way on the side somebody comes from, and each keeps to
+    // its own way around, turned against the next one.
+    const amount = form.soft * (1 - joined), dent = 0.25 * (1 + 0.12 * flow.x);
+    const second = 0.9 + 0.55 * flow.y, third = 4.4 + (theirs ? Math.PI : 0) + 0.6 * flow.x;
+    const softly = (level, sin, cos, angle) => {
+      if (!amount) return level;
+      const part = level / out, along = sign * (sin * AHEAD.x - cos * AHEAD.y);
+      const waves = 0.03 * Math.sin(2 * angle + second + 1.3 * part) + 0.016 * Math.sin(3 * angle + third - 1.2 * part);
+      return level * (1 + amount * (waves - dent * part * Math.exp(4.6 * (along - 1))));
     };
-    const seamAt = (along, across) => {
-      if (along <= 0.0001) return Infinity;
-      let found = Math.max(apart / 2 + sign * push - gap + lap, 0) / along;
-      if (bulge) for (let i = 0; i < 6; i++) found = Math.max(room(across, found) - gap + lap, 0) / along;
-      return found;
-    };
+
     // The level `reach` away from the middle, and how fast it rises there.
     let slope = 1;
-    const value = (reach, along, across) => {
-      const steep = (out * along) / Math.max(room(across, reach) - gap, 1), flat = steep * reach;
+    const value = (reach, along) => {
+      const steep = (out * along) / Math.max(room - gap, 1), flat = steep * reach;
       const close = Math.max(1 - Math.abs(reach - flat) / corner, 0);
-      const pressed = Math.max(reach, flat) + (close ** 3 * corner) / 6;
+      let level = Math.max(reach, flat) + (close ** 3 * corner) / 6;
       slope = (reach > flat ? 1 : steep) - ((close * close) / 2) * Math.abs(1 - steep);
-      if (joined <= 0) return pressed;
-      const other = Math.sqrt(Math.max(reach * reach - 2 * reach * apart * along + apart * apart, 0.0001));
-      const least = Math.min(reach, other), own = Math.exp((least - reach) / blend), their = Math.exp((least - other) / blend);
-      const soft = least - blend * Math.log(own + their);
-      slope += ((own + (their * (reach - apart * along)) / other) / (own + their) - slope) * joined;
-      return pressed + (soft - pressed) * joined;
+      if (joined > 0) {
+        const other = Math.sqrt(Math.max(reach * reach - 2 * reach * apart * along + apart * apart, 0.0001));
+        const least = Math.min(reach, other), own = Math.exp((least - reach) / blend), their = Math.exp((least - other) / blend);
+        level += (least - blend * Math.log(own + their) - level) * joined;
+        slope += ((own + (their * (reach - apart * along)) / other) / (own + their) - slope) * joined;
+      }
+      if (open <= 0) return level;
+      // Around the disc it is as high as at the edge: the lines run around it, close to each other.
+      const squeeze = 0.36, fall = open * 1.27, nearest = Math.max((apart / 2) * along, 0), there = Math.min(reach, nearest);
+      const away = Math.max(Math.sqrt(there * there - 2 * there * nearest + (apart * apart) / 4), 0.001);
+      const disc = out - (away - open) / squeeze, rise = reach < nearest ? (nearest - reach) / (away * squeeze) : 0;
+      const [high, low, up, down] = level > disc ? [level, disc, slope, rise] : [disc, level, rise, slope];
+      const touch = Math.max(1 - (high - low) / fall, 0);
+      slope = up - ((touch * touch) / 2) * (up - down);
+      return high + (touch ** 3 * fall) / 6;
     };
     let isCut = false;
-    const distance = (sin, cos, level, warm) => {
+    const distance = (sin, cos, angle, wanted, warm) => {
+      const level = softly(wanted, sin, cos, angle);
       isCut = false;
       if (!near) return level;
-      const along = sin * ax - cos * ay, across = sin * ay + cos * ax, seam = seamAt(along, across);
-      if (seam < Infinity && value(seam, along, across) <= level) { isCut = true; return seam; }
+      const along = sin * ax - cos * ay, seam = along > 0.0001 ? Math.max(room - gap + lap, 0) / along : Infinity;
+      if (seam < Infinity && value(seam, along) <= level) { isCut = true; return seam; }
       let low = 0, high = Math.min(seam, level * 3 + blend + corner), guess = Math.min(Math.max(warm, low), high);
       for (let i = 0; i < 24; i++) {
-        const miss = value(guess, along, across) - level;
+        const miss = value(guess, along) - level;
         if (Math.abs(miss) < 0.01) break;
         if (miss > 0) high = guess; else low = guess;
         const step = slope > 0.02 ? guess - miss / slope : -1;
@@ -85,13 +128,14 @@
       return guess;
     };
 
-    const angles = [];
-    for (let i = 0; i < steps; i++) angles.push((TURN * i) / steps);
-    if (cuts.length) {
-      for (const cut of cuts) {
-        const at = ((cut % TURN) + TURN) % TURN;
-        angles.push(Math.max(at - 0.0004, 0), Math.min(at + 0.0004, TURN - 0.0001));
-      }
+    // Beside the seam, and more so beside the disc, a line runs nearly along the ray: finer steps.
+    const finer = !near || joined >= 1 ? 1 : open > 0 ? 4 : 3, angles = [];
+    for (let i = 0; i < steps; i++) {
+      const middle = (TURN * (i + 0.5)) / steps, parts = Math.sin(middle) * ax - Math.cos(middle) * ay > 0.4 ? finer : 1;
+      for (let part = 0; part < parts; part++) angles.push((TURN * (i + part / parts)) / steps);
+    }
+    if (ends.length) {
+      for (const end of ends) for (let i = -12; i <= 12; i++) angles.push((((end * TURN + 0.02 * i) % TURN) + TURN) % TURN);
       angles.sort((a, b) => a - b);
     }
 
@@ -99,19 +143,9 @@
     const edge = (ring, away) => {
       const middle = inner + pitch * (ring + 0.5);
       let warm = middle, last = null;
-      const levelAt = (angle, sin, cos, reach) =>
-        middle + (away * Math.min(Math.max(share(ring, angle, ox + reach * sin, oy - reach * cos), 0), THICKEST) * pitch) / 2;
-      // The level depends a little on where the edge lies, and the other way round.
       const find = (angle, sin, cos, from) => {
-        const turned = angle < 0 ? angle + TURN : angle;
-        let level = levelAt(turned, sin, cos, from), found = distance(sin, cos, level, from);
-        for (let i = 0; i < 4; i++) {
-          const there = levelAt(turned, sin, cos, found);
-          if (Math.abs(there - level) <= 0.01) break;
-          level = there;
-          found = distance(sin, cos, level, found);
-        }
-        return found;
+        const thick = Math.min(Math.max(share(ring, angle < 0 ? angle + TURN : angle), 0), THICKEST);
+        return distance(sin, cos, angle, middle + (away * thick * pitch) / 2, from);
       };
       return (angle) => {
         const sin = Math.sin(angle), cos = Math.cos(angle), found = find(angle, sin, cos, warm), cut = isCut;
@@ -167,5 +201,5 @@
     return all;
   }
 
-  globalThis.FourLines = { TURN, AHEAD, FORMS, outer, placed, bands };
+  globalThis.FourLines = { TURN, AHEAD, DISC, FORMS, alone, outer, placed, poured, bands };
 })();

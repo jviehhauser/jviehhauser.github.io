@@ -1,9 +1,11 @@
 /* Circle's website in the app's own look (DESIGN.md): four lines on black, very few and very heavy
-   words from the left edge, and colour only for a second person.
+   words from the left edge, colour only for a second person, and glass only for what leads around
+   (bar.css).
 
-   One screen, and it stays one: the lines, a sentence, a way onto the waitlist. As written here it
-   stands still, with a picture of the lines. With `live` on <html> (page.js; never with reduced
-   motion) the same lines are drawn where the picture is, and move. */
+   One screen, and it stays one. It is the app's own moment: the two run around a white disc, and the
+   disc is the one thing to do, the way onto the waitlist. As written here it stands still, with a
+   picture of the lines. With `live` on <html> (page.js; never with reduced motion) the same lines
+   are drawn where the picture is, and move. */
 
 /* Apple devices have the app's own typeface and never load this one, which stands in for it. */
 @font-face { font-family: "Circle Wide"; font-weight: 700; font-stretch: 125%; font-display: swap; src: url("mona-sans-expanded-bold.woff2") format("woff2"); }
@@ -17,11 +19,15 @@
   --wide: -apple-system, BlinkMacSystemFont, "Circle Wide", system-ui, sans-serif;
   --plain: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --edge: 1.375rem;
-  /* The square the two are in. */
-  --form: min(108vw, 100vh - 26.5rem);
-  --form: min(108vw, 100svh - 26.5rem);
+  /* The square the two are in, never so small that the disc's words can't be read. */
+  --form: max(21rem, min(122vw, 100vh - 16.75rem));
+  --form: max(21rem, min(122vw, 100svh - 16.75rem));
+  /* 2 × DISC of 512 (lines.js, site-lines.mjs). */
+  --disc: calc(var(--form) * 0.2266);
   --state: 3.375rem;
+  --foot: max(1rem, env(safe-area-inset-bottom));
   --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --swing: cubic-bezier(0.34, 1.5, 0.64, 1);
 }
 
 * { box-sizing: border-box; }
@@ -35,76 +41,79 @@ a:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 4px; border-radius: 4px; }
 [hidden] { display: none !important; }
 
-main { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.5rem; padding: 0 var(--edge); }
-.bar { position: absolute; z-index: 2; left: var(--edge); top: 0.375rem; display: flex; gap: 1.125rem; font-weight: 600; line-height: 2.75rem; }
-.bar a { color: #8c8c8c; text-decoration: none; }
-.bar a:hover { color: var(--text); }
+.bar { position: absolute; z-index: 2; left: var(--edge); top: max(0.75rem, env(safe-area-inset-top)); }
+main { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.5rem; padding: 0 var(--edge) var(--foot); }
 
-.form { position: relative; flex: none; align-self: center; width: var(--form); aspect-ratio: 1; margin: 0 -50vw; }
+/* Before the words on the page, after them for whoever has it read out. */
+.form { position: relative; order: -1; flex: none; align-self: center; width: var(--form); aspect-ratio: 1; margin: 0 -50vw; }
 .form img { width: 100%; height: 100%; }
 .after, .sent .form img { display: none; }
 .sent .form .after { display: block; }
 .lines { display: none; }
 .live .lines { display: block; position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
-.live main, .live footer { z-index: 1; }
+.live main { position: relative; z-index: 1; }
+footer { z-index: 2; }
 .live .form img { visibility: hidden; }
+
+.way { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: var(--disc); padding: 0 calc(var(--disc) * 0.09); height: var(--disc); margin: calc(var(--disc) / -2); border-radius: 50%; background: var(--text); color: var(--ground); font: 700 calc(var(--disc) * 0.136)/1.05 var(--wide); font-stretch: 132%; letter-spacing: -0.05em; text-align: center; text-decoration: none; transition: scale 0.5s var(--swing); -webkit-tap-highlight-color: transparent; }
+.way:focus-visible { border-radius: 50%; outline-offset: 5px; }
+@media (hover: hover) { .way:hover { scale: 0.958; } }
+.way:active { scale: 0.916; transition-duration: 0.12s; }
+/* It comes when the two have landed around it (`met`, page.js), and is gone once it is taken. */
+.live:not(.met) .way { scale: 0; transition: none; }
+.met .way { animation: land 0.6s 0.45s var(--swing) backwards; }
+@keyframes land { from { scale: 0; } }
+.sent .way { scale: 0; visibility: hidden; transition: scale 0.25s ease-in, visibility 0s 0.25s; }
+
 /* Whoever sees the lines light up shouldn't see them lit before; without page.js they show up late. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .form img { animation: late 0s 2.5s backwards; }
+  .form img, html:not(.live) .way { animation: late 0s 2.5s backwards; }
   @keyframes late { from { visibility: hidden; } }
 }
 
 /* What is asked and what comes after it share a place, so nothing moves when one takes over. */
 .words { position: relative; display: grid; max-width: 27rem; }
 .words > * { grid-area: 1 / 1; }
-h1, h2, .only { font-family: var(--wide); font-stretch: 132%; font-weight: 700; letter-spacing: -0.05em; line-height: 0.9; text-wrap: balance; }
-h1, h2 { margin-left: -0.04em; font-size: var(--state); }
+h1, h2 { margin-left: -0.04em; font-family: var(--wide); font-size: var(--state); font-stretch: 132%; font-weight: 700; letter-spacing: -0.05em; line-height: 0.9; text-wrap: balance; }
 h2:focus { outline: none; }
 .words p { margin-top: 0.875rem; color: var(--quiet); text-wrap: balance; }
-.words .only { margin-top: 1.5rem; color: var(--text); font-size: 1.5rem; letter-spacing: -0.04em; }
-.way { display: flex; align-items: center; justify-content: center; min-height: 3.75rem; margin-top: 1rem; padding: 0.5rem 2.25rem; border-radius: 99px; background: var(--text); color: var(--ground); font-size: 1.1875rem; font-weight: 700; text-decoration: none; transition: transform 0.4s var(--out), opacity 0.1s; -webkit-tap-highlight-color: transparent; }
-.way:active { transform: scale(0.97); opacity: 0.82; }
-.words .note { font-size: 0.9375rem; }
+.words .note { margin-top: 1rem; font-size: 0.9375rem; }
+.note strong { display: block; color: var(--text); font-size: 1.0625rem; font-weight: 600; }
 .done { animation: come 0.5s 0.2s backwards; }
 @keyframes come { from { opacity: 0; } }
 .sent .ask { visibility: hidden; }
 
-footer { position: relative; padding: 0.5rem var(--edge) max(0.5rem, env(safe-area-inset-bottom)); font-size: 0.9375rem; }
-footer nav { display: flex; gap: 0 1.5rem; }
-footer a { padding: 0.75rem 0; color: #8c8c8c; text-decoration: none; }
-footer a:hover { color: var(--text); }
+/* In one row with the last two lines. */
+footer { position: absolute; right: var(--edge); bottom: var(--foot); }
+.sent footer { visibility: hidden; }
 
 /* Wide: the words at the left, the lines beside them and larger than the window. */
-@media (min-width: 48rem) and (min-aspect-ratio: 1/1) {
-  :root { --edge: clamp(2rem, 5vw, 6rem); --form: min(64vw, 118vh); --form: min(64vw, 118svh); --state: min(6.6vw, 14vh); }
+@media (min-width: 48rem) and (min-aspect-ratio: 1/1), (max-height: 30rem) and (min-aspect-ratio: 1/1) {
+  :root { --edge: clamp(2rem, 5vw, 6rem); --form: min(66vw, 116vh); --form: min(66vw, 116svh); --state: min(6.6vw, 14vh); }
   body { font-size: clamp(1.0625rem, 1.25vw, 1.5rem); }
-  .bar { top: 1.25rem; }
-  .form { position: absolute; right: -3vw; top: 50vh; top: 50svh; margin: 0; transform: translateY(-50%); }
+  .bar { top: 1.5rem; }
+  .form { position: absolute; right: -7vw; top: 50vh; top: 50svh; margin: 0; transform: translateY(-50%); }
   .words { width: 29vw; max-width: 30rem; padding-bottom: 2vh; }
   h1, h2 { width: max-content; max-width: 38vw; }
   .words p { max-width: 27vw; margin-top: 1.625rem; }
-  .words .only { width: max-content; margin-top: 2.25rem; font-size: min(2.3vw, 4.4vh); }
-  .words .note { margin-top: 1.25rem; }
-  .way { display: inline-flex; margin-top: 1.25rem; }
-  .way:hover { opacity: 0.88; }
-  footer { padding-bottom: 1.25rem; }
+  .words .note { margin-top: 1.25rem; font-size: 0.94em; }
+  .note strong { font-size: 1.125em; }
+  main { padding-bottom: 0; }
+  footer { position: relative; right: auto; bottom: auto; padding: 1.25rem var(--edge) 1.5rem; }
 }
 /* A tablet held upright: the phone's layout, larger. */
 @media (min-width: 40rem) and (max-aspect-ratio: 1/1) {
-  :root { --edge: 3rem; --state: 5.5rem; --form: min(100vw, 100vh - 36rem); }
+  :root { --edge: 3rem; --state: 5.5rem; --form: min(108vw, 100vh - 25rem); --foot: 3rem; }
   body { font-size: 1.25rem; }
   .words { max-width: 36rem; }
   .words p { margin-top: 1.25rem; }
-  .words .only { margin-top: 2rem; font-size: 2.125rem; }
-  .way { display: inline-flex; }
 }
 /* A phone on its side. */
 @media (max-height: 30rem) and (min-aspect-ratio: 1/1) {
-  :root { --state: 2.5rem; }
+  :root { --state: 2.5rem; --form: 118vh; --form: 118svh; }
+  .bar { top: 0.75rem; }
   .words { width: 42vw; padding-bottom: 0; }
   .words p, .words .note { max-width: none; margin-top: 0.625rem; font-size: 0.9375rem; line-height: 1.35; }
-  .words .only { margin-top: 1rem; font-size: 1.25rem; line-height: 1; }
-  .way { min-height: 2.75rem; margin-top: 0.75rem; font-size: 1rem; }
-  footer { padding: 0 var(--edge) 0.25rem; font-size: 0.8125rem; }
+  footer { padding: 0.75rem var(--edge); }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
