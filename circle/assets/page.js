@@ -1,7 +1,8 @@
 // Circle's website, moving: your four lines light up as on the app's Home, somebody else's arrive, and
-// the two run around the disc between them. With a place on the waitlist asked for, they become one
-// form. The numbers are the app's (Ignition.swift, LivingRing.swift, MomentLines.swift). The page works the same without this file. It stores nothing
-// and asks nobody anything: the button is a link that opens an email.
+// the two run around the disc between them. Once somebody is on their way to the waitlist, they become
+// one form. The numbers are the app's (Ignition.swift, LivingRing.swift, MomentLines.swift). The page
+// works the same without this file. It stores nothing and asks nobody anything: the button is a link
+// that opens Circle's page at Apple's TestFlight.
 (() => {
   'use strict';
 
@@ -183,8 +184,8 @@
   way.addEventListener('pointerup', (event) => touch(event.pointerType === 'mouse' ? 0.5 : 0));
   for (const kind of ['pointerleave', 'pointercancel']) way.addEventListener(kind, () => touch(0));
 
-  // The link opens the email by itself; the page says what is left to do, and where to write if
-  // nothing opened.
+  // The link opens TestFlight by itself, beside this page; the page says what is left to do, and
+  // leads there again if nothing opened.
   way.addEventListener('click', () => {
     if (sent) return;
     sent = true;
